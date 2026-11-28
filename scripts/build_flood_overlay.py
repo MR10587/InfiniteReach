@@ -87,9 +87,32 @@ def main() -> int:
         south = min(lat for _, lat in corners)
         north = max(lat for _, lat in corners)
 
+        flooded_pixels = np.argwhere(flooded)
+        flooded_bounds = None
+        if flooded_pixels.size > 0:
+            row_min, col_min = flooded_pixels.min(axis=0)
+            row_max, col_max = flooded_pixels.max(axis=0)
+            cell_width = (src.bounds.right - src.bounds.left) / out_width
+            cell_height = (src.bounds.top - src.bounds.bottom) / out_height
+            flood_west_projected = src.bounds.left + int(col_min) * cell_width
+            flood_east_projected = src.bounds.left + (int(col_max) + 1) * cell_width
+            flood_north_projected = src.bounds.top - int(row_min) * cell_height
+            flood_south_projected = src.bounds.top - (int(row_max) + 1) * cell_height
+            flood_corners = [
+                transformer.transform(x, y)
+                for x in (flood_west_projected, flood_east_projected)
+                for y in (flood_south_projected, flood_north_projected)
+            ]
+            flooded_bounds = [
+                [min(lon for lon, _ in flood_corners), min(lat for _, lat in flood_corners)],
+                [max(lon for lon, _ in flood_corners), max(lat for _, lat in flood_corners)],
+            ]
+
         bounds_document = {
             "crs": "EPSG:4326",
             "bounds": [[west, south], [east, north]],
+            "flooded_bounds": flooded_bounds,
+            "flooded_pixel_count": int(flooded.sum()),
             "source": str(RASTER_PATH.relative_to(ROOT)).replace("\\", "/"),
             "source_crs": str(src.crs),
             "source_bounds_projected": [
@@ -112,6 +135,10 @@ def main() -> int:
     )
     print(f"Wrote {PNG_PATH.relative_to(ROOT)} ({out_width}x{out_height})")
     print(f"Wrote {BOUNDS_PATH.relative_to(ROOT)}")
+    if flooded_bounds is not None:
+        print(f"Flooded extent WGS84: {flooded_bounds}")
+    else:
+        print("Flooded extent: no flood pixels found")
     return 0
 
 

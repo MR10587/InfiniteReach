@@ -351,21 +351,21 @@ function buildCounts(
   }
 }
 
-function parseFloodOverlay(manifest: DatasetManifest, document: unknown): FloodOverlay | null {
-  if (manifest.floodOverlayAvailable !== true || !isRecord(document)) return null
-  const rawBounds = document.bounds
-  if (
-    !Array.isArray(rawBounds) ||
-    rawBounds.length !== 2 ||
-    !rawBounds.every(isFinitePosition)
-  ) {
+function parseWgs84Bounds(value: unknown): Bounds | null {
+  if (!Array.isArray(value) || value.length !== 2 || !value.every(isFinitePosition)) {
     return null
   }
   const bounds: Bounds = [
-    [rawBounds[0][0], rawBounds[0][1]],
-    [rawBounds[1][0], rawBounds[1][1]],
+    [value[0][0], value[0][1]],
+    [value[1][0], value[1][1]],
   ]
-  if (!isWgs84Bounds(bounds)) return null
+  return isWgs84Bounds(bounds) ? bounds : null
+}
+
+function parseFloodOverlay(manifest: DatasetManifest, document: unknown): FloodOverlay | null {
+  if (manifest.floodOverlayAvailable !== true || !isRecord(document)) return null
+  const bounds = parseWgs84Bounds(document.bounds)
+  if (!bounds) return null
 
   const rawSize = document.overlay_size_px
   const overlaySizePx: [number, number] =
@@ -376,6 +376,7 @@ function parseFloodOverlay(manifest: DatasetManifest, document: unknown): FloodO
   return {
     url: assetUrl('flood_mask_overlay.png'),
     bounds,
+    floodedBounds: parseWgs84Bounds(document.flooded_bounds),
     overlaySizePx,
     note: optionalString(document.note) ?? undefined,
   }

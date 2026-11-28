@@ -194,7 +194,8 @@ npm run prepare:data
 ```
 
 `build_flood_overlay.py` reads the untouched binary mask GeoTIFF and writes a downsampled
-transparent PNG plus WGS84 bounds into `frontend/public/data/`. `build_routing_graph.py`
+transparent PNG plus WGS84 raster and flooded-pixel bounds into `frontend/public/data/`.
+`build_routing_graph.py`
 exports the existing OSM-cache graph, edge directions, risk values and precomputed costs to
 `frontend/public/data/routing_graph.json` so the browser can reroute without a backend.
 `prepare:data` validates and copies the generated config, road analysis, route files, routing
@@ -211,8 +212,10 @@ npm run preview -- --host 127.0.0.1 --port 4173
 ```
 
 The dashboard provides map-first layer toggles, tooltips and popups, road-selection
-highlighting, zoom-to station/incident/full extent, an incident and dataset panel, route
-metrics and comparison, and road inspection with flood and width indicators. Clicking the map
+highlighting, zoom-to station/incident/flood area, an incident and dataset panel, route
+metrics and comparison, and road inspection with flood and width indicators. The map opens on
+the historical flooded extent rather than the whole OSM world, and panning is constrained to
+the raster coverage when the overlay is available. Clicking the map
 relocates the incident: the point is checked against the raster extent, snapped to the nearest
 graph node within the configured maximum distance, and both routes are recomputed in the
 browser from the exported graph using the same precomputed costs and routing parameters. The
@@ -225,7 +228,8 @@ Coordinate handling:
   member. The frontend declares the CRS explicitly and projects road lines to EPSG:4326 in
   the browser.
 - Route files declare EPSG:4326 and are already `[lon, lat]`.
-- The flood overlay PNG is derived with its raster bounds transformed to EPSG:4326.
+- The flood overlay PNG is derived with its raster and flooded-pixel bounds transformed to
+  EPSG:4326. The viewport uses the flooded-pixel bounds for the default flood-area view.
 
 Initial metrics are read from the generated files; browser reroutes compute metrics from the
 exported graph instead of substituting estimates. Width fields use the separate width-analysis

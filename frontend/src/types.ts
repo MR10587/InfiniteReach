@@ -208,6 +208,7 @@ export interface DatasetManifest {
 export interface FloodOverlay {
   url: string
   bounds: Bounds
+  floodedBounds: Bounds | null
   overlaySizePx: [number, number]
   note?: string
 }

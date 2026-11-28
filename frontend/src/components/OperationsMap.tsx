@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import type { Bounds, OperationsData, Position, RoadFeature, ScenarioResult } from '../types'
+import { boundsFromPositions } from '../data/crs'
 import {
   formatCoordinate,
   formatFractionAsPercent,
@@ -96,6 +97,59 @@ function leafletBounds(bounds: Bounds): L.LatLngBoundsExpression {
   ]
 }
 
+function unionBounds(a: Bounds, b: Bounds): Bounds {
+  return [
+    [Math.min(a[0][0], b[0][0]), Math.min(a[0][1], b[0][1])],
+    [Math.max(a[1][0], b[1][0]), Math.max(a[1][1], b[1][1])],
+  ]
+}
+
+function activeScenarioBounds(data: OperationsData, scenario: ScenarioResult): Bounds | null {
+  const positions: Position[] = [
+    [data.station.longitude, data.station.latitude],
+    [scenario.incident.longitude, scenario.incident.latitude],
+    [scenario.incident.snappedLongitude, scenario.incident.snappedLatitude],
+    ...scenario.routes.shortest.coordinates,
+    ...scenario.routes.riskAware.coordinates,
+  ]
+  return boundsFromPositions(positions)
+}
+
+function isFloodScoped(flood: Bounds, active: Bounds): boolean {
+  const combined = unionBounds(flood, active)
+  const floodWidth = flood[1][0] - flood[0][0]
+  const floodHeight = flood[1][1] - flood[0][1]
+  const combinedWidth = combined[1][0] - combined[0][0]
+  const combinedHeight = combined[1][1] - combined[0][1]
+  return combinedWidth <= floodWidth * 1.25 && combinedHeight <= floodHeight * 1.25
+}
+
+function focusBounds(data: OperationsData, scenario: ScenarioResult): Bounds {
+  const floodFocus = data.floodOverlay?.floodedBounds ?? data.floodOverlay?.bounds
+  const active = activeScenarioBounds(data, scenario)
+  if (!floodFocus) return active ?? scenario.bounds
+  return active ? unionBounds(floodFocus, active) : floodFocus
+}
+
+function fitFocus(map: L.Map, data: OperationsData, scenario: ScenarioResult, animated: boolean) {
+  const floodFocus = data.floodOverlay?.floodedBounds ?? data.floodOverlay?.bounds
+  const active = activeScenarioBounds(data, scenario)
+  const baseMinZoom = map.getMinZoom()
+  const canZoomToFlood = Boolean(floodFocus && active && isFloodScoped(floodFocus, active))
+
+  if (canZoomToFlood && floodFocus) {
+    map.setMinZoom(Math.min(15, map.getBoundsZoom(leafletBounds(floodFocus)) + 1))
+  }
+
+  const bounds = leafletBounds(focusBounds(data, scenario))
+  if (animated) {
+    map.flyToBounds(bounds, { padding: [28, 28], maxZoom: 15, duration: 0.5 })
+  } else {
+    map.fitBounds(bounds, { padding: [28, 28], maxZoom: 15 })
+  }
+  map.setMinZoom(baseMinZoom)
+}
+
 function markerIcon(kind: 'station' | 'incident', label: string): L.DivIcon {
   return L.divIcon({
     className: `ops-marker ops-marker--${kind}`,
@@ -137,6 +191,7 @@ export function OperationsMap({
       zoomControl: false,
       preferCanvas: false,
       worldCopyJump: false,
+      maxBoundsViscosity: 1,
     })
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -158,6 +213,29 @@ export function OperationsMap({
       mapRef.current = null
     }
   }, [])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map) return
+
+    const coverage = data.floodOverlay?.bounds
+    if (!coverage) {
+      map.setMaxBounds(null)
+      map.setMinZoom(0)
+      return
+    }
+
+    const leafletCoverage = leafletBounds(coverage)
+    map.setMaxBounds(leafletCoverage)
+    const updateMinZoom = () => {
+      map.setMinZoom(Math.max(0, map.getBoundsZoom(leafletCoverage) - 1))
+    }
+    updateMinZoom()
+    map.on('resize', updateMinZoom)
+    return () => {
+      map.off('resize', updateMinZoom)
+    }
+  }, [data.floodOverlay])
 
   useEffect(() => {
     const map = mapRef.current
@@ -304,11 +382,7 @@ export function OperationsMap({
     const markerGroup = L.layerGroup([stationMarker, incidentMarker])
     markerGroupRef.current = markerGroup
 
-    if (scenario.source === 'generated') {
-      map.fitBounds(leafletBounds(scenario.bounds), { padding: [28, 28], maxZoom: 15 })
-    } else {
-      map.flyToBounds(leafletBounds(scenario.bounds), { padding: [28, 28], maxZoom: 15, duration: 0.5 })
-    }
+    fitFocus(map, data, scenario, scenario.source !== 'generated')
     requestAnimationFrame(() => map.invalidateSize())
 
     return () => {
@@ -376,6 +450,10 @@ export function OperationsMap({
     mapRef.current?.flyTo([position[1], position[0]], zoom, { duration: 0.6 })
   }
 
+  const fitLabel = data.floodOverlay?.floodedBounds
+    ? 'Zoom to flood area'
+    : 'Zoom to full dataset'
+
   return (
     <div className="map-region">
       <div ref={containerRef} className="map-canvas" aria-label="Blessem operations map" />
@@ -406,14 +484,11 @@ export function OperationsMap({
         </button>
         <button
           type="button"
-          title="Zoom to full dataset"
-          aria-label="Zoom to full dataset"
-          onClick={() =>
-            mapRef.current?.fitBounds(leafletBounds(scenario.bounds), {
-              padding: [28, 28],
-              maxZoom: 15,
-            })
-          }
+          title={fitLabel}
+          aria-label={fitLabel}
+          onClick={() => {
+            if (mapRef.current) fitFocus(mapRef.current, data, scenario, false)
+          }}
         >
           <Icon name="fit" size={16} />
         </button>
