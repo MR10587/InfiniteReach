@@ -1,0 +1,52 @@
+{
+  "product": "INFINITE REACH",
+  "operationalArea": "Blessem, Germany",
+  "datasetDate": "2021-07-18",
+  "datasetStatus": "Historical simulation",
+  "rasterSource": "data/ortho_blessem_20210718_mask_v.01.24.tif",
+  "widthAnalysisAvailable": true,
+  "floodOverlayAvailable": true,
+  "sources": [
+    {
+      "file": "config.json",
+      "bytes": 933,
+      "sha256": "653e4d0e59d20ea08bafbb3daff799a9b0c2f1c94519e4b869ac8d4b263ddca9"
+    },
+    {
+      "file": "roads_analysis.geojson",
+      "bytes": 2085640,
+      "sha256": "866e26f77357335f2781ad36e58f6335e8cd2a971bcf7a5dc7405f1e267d86cd"
+    },
+    {
+      "file": "shortest_route.geojson",
+      "bytes": 13175,
+      "sha256": "b7a267fc501a45b73c4877d78055642486bb40d1a87f31de139d27f565f026f0"
+    },
+    {
+      "file": "risk_aware_route.geojson",
+      "bytes": 16214,
+      "sha256": "8ec966879b704da4c7927448de731995a3e2f2377336dd268f63e2212f418cd1"
+    },
+    {
+      "file": "roads_width_analysis.geojson",
+      "bytes": 3674465,
+      "sha256": "35cffbafb071c3d8bba975a99bd625012a967d68cc937da5c7c2008015021b92"
+    },
+    {
+      "file": "width_comparison.json",
+      "bytes": 13637,
+      "sha256": "6e2c36360bf96c62fae8bc741647597f3b115871d877375f591d862c4efeda46"
+    },
+    {
+      "file": "routing_graph.json",
+      "bytes": 2903519,
+      "sha256": "820b1f858de1bb2b929a81ce4dabcbc23ce5e857c4baa3c02316466b655fb16c"
+    }
+  ],
+  "notes": [
+    "Static generated files only; no backend API is used.",
+    "Road coordinates are projected and transformed in the browser before display.",
+    "The flood mask is never loaded as a GeoTIFF in the browser.",
+    "Click-to-relocate routing uses the exported graph and writes no generated files."
+  ]
+}

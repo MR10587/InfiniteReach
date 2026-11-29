@@ -1,0 +1,25 @@
+{
+  "emergency_base": {
+    "name": "Feuerwehr Erftstadt – Löschgruppe Liblar",
+    "address": "Gustav-Heinemann-Straße 1, 50374 Erftstadt, Germany",
+    "latitude": 50.801863,
+    "longitude": 6.8165188,
+    "source": "Nominatim OpenStreetMap geocoding (independent OSM way lookup)",
+    "osm_type": "way",
+    "osm_id": 88903954,
+    "geocoded_at": "2026-11-28",
+    "footprint_bbox": {
+      "south": 50.801615,
+      "north": 50.8021052,
+      "west": 6.8162295,
+      "east": 6.8170766
+    },
+    "verified": true,
+    "verification_notes": "Coordinates independently confirmed against OSM way 88903954. Point and 93 OSM polygon/grid samples all raster value 0 (outside flood mask). Point projects inside the EPSG:25832 raster bounds and snaps to graph node 348134727 at 36.74 m."
+  },
+  "defaults": {
+    "risk_weight": 1.0,
+    "unknown_risk_fallback": 1.0,
+    "max_snap_distance_m": 100.0
+  }
+}

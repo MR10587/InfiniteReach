@@ -1,0 +1,421 @@
+{
+  "generated_outputs": {
+    "width_analysis": "outputs/width_experiment/roads_width_analysis.geojson"
+  },
+  "baseline_hashes": {
+    "roads_geojson": {
+      "before": "19d5e7f009cb916127db967921cfb6faa65f781dd42e78dfe2d920c9bf28f67a",
+      "after": "19d5e7f009cb916127db967921cfb6faa65f781dd42e78dfe2d920c9bf28f67a",
+      "unchanged": true
+    },
+    "centerline_analysis": {
+      "before": "866e26f77357335f2781ad36e58f6335e8cd2a971bcf7a5dc7405f1e267d86cd",
+      "after": "866e26f77357335f2781ad36e58f6335e8cd2a971bcf7a5dc7405f1e267d86cd",
+      "unchanged": true
+    }
+  },
+  "feature_level": {
+    "centerline_features": 2135,
+    "width_features": 2135,
+    "centerline_potentially_affected": 22,
+    "buffer_potentially_affected": 53,
+    "measured_width_features": 67,
+    "estimated_width_features": 2068,
+    "unknown_width_features": 0
+  },
+  "deduplicated_geometry_level": {
+    "centerline_geometries": 1208,
+    "width_geometries": 1208,
+    "centerline_potentially_affected": 18,
+    "buffer_potentially_affected": 36
+  },
+  "width_source_counts_feature_level": {
+    "highway_fallback": 1733,
+    "lanes_estimate": 335,
+    "width": 67
+  },
+  "status_comparison": {
+    "feature_level_status_label_changed_count": 2113,
+    "feature_level_affected_classification_changed_count": 31,
+    "feature_level_newly_affected_by_buffer": 31,
+    "feature_level_no_longer_affected_by_buffer": 0,
+    "deduplicated_geometry_level_centerline_affected": 18,
+    "deduplicated_geometry_level_buffer_affected": 36,
+    "deduplicated_geometry_level_newly_affected_by_buffer": 18,
+    "deduplicated_geometry_level_no_longer_affected_by_buffer": 0,
+    "changed_features": [
+      {
+        "index": 0,
+        "osmid": [
+          235118467,
+          235118492,
+          235118470,
+          584145759
+        ],
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 4e-06
+      },
+      {
+        "index": 1,
+        "osmid": [
+          904319872,
+          904319873,
+          103722535,
+          4452616,
+          904319870,
+          328377914,
+          584146201,
+          4619674,
+          584145757,
+          584145758,
+          904319871
+        ],
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.000124
+      },
+      {
+        "index": 4,
+        "osmid": [
+          25562051,
+          471117732,
+          584155437,
+          55751505,
+          328377913
+        ],
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.000142
+      },
+      {
+        "index": 48,
+        "osmid": [
+          37295264,
+          151639129,
+          230018931
+        ],
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.000232
+      },
+      {
+        "index": 55,
+        "osmid": 618085421,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.000753
+      },
+      {
+        "index": 60,
+        "osmid": 60098719,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.005149
+      },
+      {
+        "index": 104,
+        "osmid": [
+          299682144,
+          39634724,
+          39634725,
+          338136935,
+          25353803,
+          25353809,
+          25353810,
+          299682143
+        ],
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.002144
+      },
+      {
+        "index": 130,
+        "osmid": 28769726,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 3.9e-05
+      },
+      {
+        "index": 173,
+        "osmid": [
+          299682144,
+          39634724,
+          39634725,
+          338136935,
+          25353803,
+          25353809,
+          25353810,
+          299682143
+        ],
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.002144
+      },
+      {
+        "index": 214,
+        "osmid": 103568374,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.001451
+      },
+      {
+        "index": 561,
+        "osmid": 30860860,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 1.6e-05
+      },
+      {
+        "index": 577,
+        "osmid": 60098719,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.005149
+      },
+      {
+        "index": 924,
+        "osmid": 35941424,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 8.8e-05
+      },
+      {
+        "index": 938,
+        "osmid": 35941424,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 8.8e-05
+      },
+      {
+        "index": 1016,
+        "osmid": [
+          60495305,
+          60495306,
+          1497788396,
+          36995122,
+          36946999,
+          36983388
+        ],
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 1.1e-05
+      },
+      {
+        "index": 1045,
+        "osmid": 36995099,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.001094
+      },
+      {
+        "index": 1047,
+        "osmid": 226524708,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.001101
+      },
+      {
+        "index": 1050,
+        "osmid": 226524708,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.001101
+      },
+      {
+        "index": 1059,
+        "osmid": 36995099,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.001094
+      },
+      {
+        "index": 1062,
+        "osmid": [
+          60495305,
+          60495306,
+          1497788396,
+          36995122,
+          36946999,
+          36983388
+        ],
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 1.1e-05
+      },
+      {
+        "index": 1077,
+        "osmid": 36995115,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.009551
+      },
+      {
+        "index": 1084,
+        "osmid": 36995115,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.009551
+      },
+      {
+        "index": 1117,
+        "osmid": [
+          37295264,
+          151639129,
+          230018931
+        ],
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.000232
+      },
+      {
+        "index": 1732,
+        "osmid": 25017491,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.007047
+      },
+      {
+        "index": 1738,
+        "osmid": 103568374,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.001451
+      },
+      {
+        "index": 1755,
+        "osmid": [
+          235118473,
+          584155435,
+          584155436,
+          235118483,
+          4241623,
+          169390334
+        ],
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.00022
+      },
+      {
+        "index": 1769,
+        "osmid": 123730440,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.00183
+      },
+      {
+        "index": 1772,
+        "osmid": 123730440,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.00183
+      },
+      {
+        "index": 1902,
+        "osmid": 618085421,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 0.000753
+      },
+      {
+        "index": 1904,
+        "osmid": 28769726,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 3.9e-05
+      },
+      {
+        "index": 2024,
+        "osmid": 30860860,
+        "centerline_status": "NO_FLOOD_DETECTED_ON_CENTERLINE",
+        "buffer_status": "POTENTIALLY_AFFECTED",
+        "centerline_flooded_fraction": 0.0,
+        "buffer_flooded_fraction": 1.6e-05
+      }
+    ]
+  },
+  "metadata": {
+    "analysis": "road-width-aware flood exposure",
+    "fallback_table_version": "v1",
+    "fallback_widths_m_estimates": {
+      "motorway": 14.0,
+      "motorway_link": 6.0,
+      "primary": 11.0,
+      "primary_link": 8.0,
+      "secondary": 9.0,
+      "secondary_link": 7.0,
+      "tertiary": 8.0,
+      "tertiary_link": 6.0,
+      "residential": 7.0,
+      "living_street": 5.0,
+      "unclassified": 6.0
+    },
+    "lane_widths_m_estimates": {
+      "motorway": 3.75,
+      "motorway_link": 3.5,
+      "primary": 3.5,
+      "primary_link": 3.5,
+      "secondary": 3.5,
+      "secondary_link": 3.5,
+      "tertiary": 3.25,
+      "tertiary_link": 3.25,
+      "residential": 3.0,
+      "living_street": 3.0,
+      "unclassified": 3.0
+    },
+    "width_priority": [
+      "scalar width:carriageway",
+      "scalar width",
+      "scalar positive integer lanes * class lane-width estimate",
+      "documented highway-class fallback estimate",
+      "UNKNOWN_WIDTH"
+    ],
+    "buffer_all_touched": false,
+    "buffer_cap_style": "round",
+    "buffer_join_style": "round",
+    "crs": "EPSG:25832",
+    "nodata_and_boundary_handling": "Only valid raster cells inside the clipped per-feature window are counted.",
+    "roads_analysis_source": "outputs/roads_analysis.geojson",
+    "roads_analysis_sha256": "866e26f77357335f2781ad36e58f6335e8cd2a971bcf7a5dc7405f1e267d86cd",
+    "raster_source": "data/ortho_blessem_20210718_mask_v.01.24.tif",
+    "preserved_centerline_fields": [
+      "flooded_samples",
+      "total_samples",
+      "flooded_fraction",
+      "flood_status",
+      "sample_interval_m"
+    ],
+    "note": "Class and lanes widths are estimates. Flood cell share is a sampled indicator from a binary historical mask; it does not prove a road is closed, safe, unsafe, or passable."
+  },
+  "note": "Widths from lanes and highway class are estimates. Buffer flood share comes from a binary historical mask; it does not prove a road is closed, safe, unsafe, or passable."
+}

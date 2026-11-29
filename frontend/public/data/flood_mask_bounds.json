@@ -1,0 +1,39 @@
+{
+  "crs": "EPSG:4326",
+  "bounds": [
+    [
+      6.754849155361232,
+      50.78967270753833
+    ],
+    [
+      6.83071550569821,
+      50.83622367209775
+    ]
+  ],
+  "flooded_bounds": [
+    [
+      6.759304862274696,
+      50.79167203863611
+    ],
+    [
+      6.819038070967011,
+      50.83397742482562
+    ]
+  ],
+  "flooded_pixel_count": 88675,
+  "source": "data/ortho_blessem_20210718_mask_v.01.24.tif",
+  "source_crs": "EPSG:25832",
+  "source_bounds_projected": [
+    341908.127715108,
+    5628834.350284882,
+    347106.87163410796,
+    5633859.370736882
+  ],
+  "overlay_size_px": [
+    2048,
+    1980
+  ],
+  "resampling": "nearest",
+  "flood_class": 1,
+  "note": "Derived from the binary historical flood mask. It is a sampled visual overlay, not a navigation or road-closure product."
+}
