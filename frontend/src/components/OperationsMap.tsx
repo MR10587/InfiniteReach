@@ -28,13 +28,13 @@ interface OperationsMapProps {
 }
 
 const ROAD_BASE_STYLE: L.PathOptions = {
-  color: '#778694',
+  color: '#5d7382',
   weight: 1.1,
-  opacity: 0.42,
+  opacity: 0.55,
 }
 
 const AFFECTED_BASE_STYLE: L.PathOptions = {
-  color: '#f0523a',
+  color: '#d9432c',
   weight: 2.5,
   opacity: 0.95,
 }
@@ -283,7 +283,7 @@ export function OperationsMap({
         }
         path.setStyle({
           ...baseStyle,
-          color: '#ffffff',
+          color: '#0b6f92',
           weight: (baseStyle.weight ?? 1) + 2.2,
           opacity: 1,
         })
@@ -319,7 +319,7 @@ export function OperationsMap({
         exposure: scenario.routes.shortest.metadata.total_flood_exposure,
       }),
       {
-        style: { color: '#f59e0b', weight: 4, opacity: 0.96 },
+        style: { color: '#b96a00', weight: 4, opacity: 0.96 },
         onEachFeature: (_feature, layer) => {
           const meta = scenario.routes.shortest.metadata
           layer.bindTooltip(
@@ -339,7 +339,7 @@ export function OperationsMap({
         exposure: scenario.routes.riskAware.metadata.total_flood_exposure,
       }),
       {
-        style: { color: '#34d399', weight: 4.4, opacity: 0.96 },
+        style: { color: '#16805c', weight: 4.4, opacity: 0.96 },
         onEachFeature: (_feature, layer) => {
           const meta = scenario.routes.riskAware.metadata
           layer.bindTooltip(
@@ -439,7 +439,7 @@ export function OperationsMap({
         : ROAD_BASE_STYLE
     target.setStyle({
       ...baseStyle,
-      color: '#ffffff',
+      color: '#0b6f92',
       weight: (baseStyle.weight ?? 1) + 2.2,
       opacity: 1,
     })

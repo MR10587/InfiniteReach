@@ -1,4 +1,4 @@
-import type { OperationsData, RouteRecord, ScenarioResult } from '../types'
+import type { RouteRecord, ScenarioResult } from '../types'
 import {
   formatExposure,
   formatKm,
@@ -10,9 +10,7 @@ import { Icon } from './Icon'
 import { PanelSection } from './PanelSection'
 
 interface RouteComparisonPanelProps {
-  data: OperationsData
   scenario: ScenarioResult
-  onResetIncident: () => void
 }
 
 function RouteRow({
@@ -64,11 +62,7 @@ function RouteRow({
   )
 }
 
-export function RouteComparisonPanel({
-  data,
-  scenario,
-  onResetIncident,
-}: RouteComparisonPanelProps) {
+export function RouteComparisonPanel({ scenario }: RouteComparisonPanelProps) {
   const { shortest, riskAware } = scenario.routes
   const { comparison } = scenario
   const exposureReduction = comparison.exposureReductionPct
@@ -161,35 +155,6 @@ export function RouteComparisonPanel({
           Historical prototype — not a validated operational navigation system. Neither route
           is confirmed safe, closed, or passable.
         </div>
-      </PanelSection>
-
-      <PanelSection title="Scenario controls" icon={<Icon name="crosshair" size={15} />} meta="INTERACTIVE">
-        <div className="scenario-instruction">
-          <Icon name="incident" size={15} />
-          <span>
-            Click anywhere on the map to relocate the incident. The nearest road node is
-            snapped within {formatMetres(data.config.defaults.max_snap_distance_m, 0)}.
-          </span>
-        </div>
-        <div className="unavailable-controls">
-          <button
-            type="button"
-            className="action-button"
-            onClick={onResetIncident}
-            disabled={scenario.incident.isOriginal}
-          >
-            Reset incident
-          </button>
-          <button type="button" disabled>
-            Adjust risk weight
-          </button>
-        </div>
-        <p className="subtle-note">
-          Click reroutes reuse precomputed graph costs with weight{' '}
-          {data.config.defaults.risk_weight.toFixed(2)} and fallback{' '}
-          {data.config.defaults.unknown_risk_fallback.toFixed(2)}. Changing those parameters
-          requires the Python routing script.
-        </p>
       </PanelSection>
     </div>
   )

@@ -51,8 +51,8 @@ export default function App() {
   const state = useOperationsData()
   const [selectedRoadId, setSelectedRoadId] = useState<number | null>(null)
   const [visibility, setVisibility] = useState<LayerVisibility>(DEFAULT_LAYER_VISIBILITY)
-  const [leftOpen, setLeftOpen] = useState(false)
-  const [rightOpen, setRightOpen] = useState(false)
+  const [leftOpen, setLeftOpen] = useState(true)
+  const [rightOpen, setRightOpen] = useState(true)
   const [scenarioOverride, setScenarioOverride] = useState<ScenarioResult | null>(null)
   const [routingError, setRoutingError] = useState<string | null>(null)
 
@@ -177,11 +177,7 @@ export default function App() {
         </main>
 
         <aside className="right-panel panel-scroll" aria-label="Route comparison and road details">
-          <RouteComparisonPanel
-            data={data}
-            scenario={scenario}
-            onResetIncident={handleResetIncident}
-          />
+          <RouteComparisonPanel scenario={scenario} />
           <RoadDetailsPanel
             data={data}
             selectedRoadId={selectedRoadId}
