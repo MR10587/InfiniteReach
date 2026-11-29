@@ -183,7 +183,22 @@ also `sum(edge_length * flood_fraction)`, not confirmed flooded road length or s
 historical simulation viewer, not a live dispatch system and not a backend API. The map uses
 OpenStreetMap tiles plus locally derived data; no API keys or runtime geocoding are needed.
 
-Prepare the browser data from the repository root (Node.js 20.19+ or 22.12+ required):
+One-time setup on a new clone, from the repository root (Node.js 20.19+ or 22.12+ required):
+
+```powershell
+.\setup-dashboard.ps1
+# or prepare the data and immediately start the local dev server:
+.\setup-dashboard.ps1 -Start
+```
+
+The script resolves all paths relative to itself, checks that `.venv/Scripts/python.exe`
+exists, runs the two Python generators, installs npm dependencies only when
+`frontend/package.json`, `frontend/package-lock.json`, or `node_modules/.package-lock.json`
+indicate they are out of date, and runs `prepare:data`. It stops immediately if any native
+command fails; with `-Start`, the dev server stays in the foreground until Ctrl+C. Re-run it
+whenever the upstream outputs, raster, or routing defaults change.
+
+Manual equivalent, if you prefer to run each step yourself:
 
 ```powershell
 .venv/Scripts/python.exe -B scripts/build_flood_overlay.py
