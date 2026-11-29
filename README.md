@@ -177,6 +177,72 @@ does not render maps, and does not overwrite the default route files.
 The CSV includes a `route_changed_from_previous` column. Weighted flood exposure there is
 also `sum(edge_length * flood_fraction)`, not confirmed flooded road length or safety.
 
+### Historical operations dashboard
+
+`frontend/` is a static React + TypeScript operations view of the generated outputs. It is a
+historical simulation viewer, not a live dispatch system and not a backend API. The map uses
+OpenStreetMap tiles plus locally derived data; no API keys or runtime geocoding are needed.
+
+Prepare the browser data from the repository root (Node.js 20.19+ or 22.12+ required):
+
+```powershell
+.venv/Scripts/python.exe -B scripts/build_flood_overlay.py
+.venv/Scripts/python.exe -B scripts/build_routing_graph.py
+cd frontend
+npm install
+npm run prepare:data
+```
+
+`build_flood_overlay.py` reads the untouched binary mask GeoTIFF and writes a downsampled
+transparent PNG plus WGS84 raster and flooded-pixel bounds into `frontend/public/data/`.
+`build_routing_graph.py`
+exports the existing OSM-cache graph, edge directions, risk values and precomputed costs to
+`frontend/public/data/routing_graph.json` so the browser can reroute without a backend.
+`prepare:data` validates and copies the generated config, road analysis, route files, routing
+graph, and optional width analysis, then writes `dataset_manifest.json` with checksums. Re-run
+these steps whenever the upstream outputs or routing defaults change.
+
+Run locally:
+
+```powershell
+npm run dev
+# or, for a production build:
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173
+```
+
+The dashboard provides map-first layer toggles, tooltips and popups, road-selection
+highlighting, zoom-to station/incident/flood area, an incident and dataset panel, route
+metrics and comparison, and road inspection with flood and width indicators. The map opens on
+the historical flooded extent rather than the whole OSM world, and panning is constrained to
+the raster coverage when the overlay is available. Clicking the map
+relocates the incident: the point is checked against the raster extent, snapped to the nearest
+graph node within the configured maximum distance, and both routes are recomputed in the
+browser from the exported graph using the same precomputed costs and routing parameters. The
+incident marker, route geometry, panels and map extent update immediately. A reset control
+restores the generated test scenario.
+
+Coordinate handling:
+
+- `roads_analysis.geojson` coordinates are EPSG:25832 even though the file has no `crs`
+  member. The frontend declares the CRS explicitly and projects road lines to EPSG:4326 in
+  the browser.
+- Route files declare EPSG:4326 and are already `[lon, lat]`.
+- The flood overlay PNG is derived with its raster and flooded-pixel bounds transformed to
+  EPSG:4326. The viewport uses the flooded-pixel bounds for the default flood-area view.
+
+Initial metrics are read from the generated files; browser reroutes compute metrics from the
+exported graph instead of substituting estimates. Width fields use the separate width-analysis
+output when available, and label
+OSM tags versus lane/class estimates. If that optional file is absent, width fields are hidden
+and the interface reports that width analysis is unavailable. Flood share remains sampled
+centerline or buffer exposure, not proof of closure, safety, or passability. Browser
+reroutes are in-memory only and never overwrite the generated GeoJSON files. Flood class for a
+clicked point is an approximate nearest-cell sample from the downsampled overlay derived from
+the historical mask; if the overlay is unavailable, the UI reports it as unavailable rather
+than inventing a value.
+Risk-weight changes still require the Python routing script and remain disabled in the viewer.
+
 ### Tests
 
 ```powershell
